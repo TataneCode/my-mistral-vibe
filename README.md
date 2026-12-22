@@ -5,7 +5,7 @@ Configuration of Vibe agentic skills for Mistral AI.
 ## Content
 
 - `HARNESS.md` — reference document describing the harness architecture, skills, their roles and the invocation chain
-- `skills/` — the 24 skill files (11 SKILL.md + 13 reference files)
+- `skills/` — the 35 skill files (12 SKILL.md + 23 reference files)
 
 ## Structure
 
@@ -22,8 +22,10 @@ skills/
 ├── ux-ui/              # Interface quality (framework-agnostic)
 ├── angular/            # Angular V22+ entry point
 │   └── references/     # architecture.md, review.md, init.md
-└── rust/               # Rust entry point
-    └── references/     # 10 reference files (planning, DDD, bugfix, etc.)
+├── rust/               # Rust entry point
+│   └── references/     # 10 reference files (planning, DDD, bugfix, etc.)
+└── python/             # Python entry point (domain-centric, MCP)
+    └── references/     # 10 reference files (planning, DDD, bugfix, pytest, etc.)
 ```
 
 ## Restoration
