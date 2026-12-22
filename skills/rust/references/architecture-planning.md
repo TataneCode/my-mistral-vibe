@@ -1,40 +1,39 @@
+# Skill: Rust design and planning
 
-# Skill : Conception et planification Rust
+Philosophy: `ponytail` skill.
 
-Philosophie : skill `ponytail`.
+## Project context
 
-## Contexte projet
+First read the project's `README.md`, `AGENTS.md` or `CONTEXT.md` to understand its architecture (layers, dependency flows, stack). Adapt the procedure to that architecture.
 
-Lire d'abord le `README.md`, `AGENTS.md` ou `CONTEXT.md` du projet pour comprendre son architecture (couches, flux de dépendances, stack). Adapter la procédure à cette architecture.
+## Procedure — 6 steps
 
-## Procédure — 6 étapes
+### 1. Frame the request
+Reformulate as "<verb> <scope> for <benefit>"; list non-negotiable constraints (architecture, MSRV, no new dependency without justification, clippy `-D warnings`).
 
-### 1. Cadrer la demande
-Reformuler en « <verbe> <périmètre> pour <bénéfice> » ; lister les contraintes non négociables (architecture, MSRV, pas de nouvelle dépendance sans justification, clippy `-D warnings`).
+### 2. Audit existing code
+Locate the concerned modules; identify impacted symbols (`grep -rn`) in the concerned layers; verify precedents — a problem already solved elsewhere is a pattern to reuse, not to reinvent.
 
-### 2. Auditer l'existant
-Localiser les modules concernés ; identifier les symboles impactés (`grep -rn`) dans les couches concernées ; vérifier les précédents — un problème déjà résolu ailleurs est un pattern à réutiliser, pas à réinventer.
+### 3. Propose options (2-3 max)
+Short description, per-layer impacts, estimated cost, risks. Recommend one option with justification — never hollow options.
 
-### 3. Proposer des options (2-3 max)
-Description courte, impacts par couche, coût estimé, risques. Recommander une option avec justification — jamais d'options creuses.
+### 4. Decide architecture points
+- Placement: code goes in the most inner layer/module that concerns it.
+- New entity → value objects + dedicated typed errors.
+- New data source → trait (port) on the application side, adapter on the infrastructure side.
+- New screen/behavior UI → dedicated components + wiring.
+- Each decision noted with its rationale.
 
-### 4. Décider les points d'architecture
-- Placement : le code va dans la couche/module le plus interne qui le concerne.
-- Nouvelle entité → value objects + erreurs typées dédiées.
-- Nouvelle source de données → trait (port) côté application, adapter côté infrastructure.
-- Nouvel écran/comportement UI → composants dédiés + câblage.
-- Chaque décision notée avec sa rationale.
+### 5. Produce the implementation plan
+Format, step order and verification commands: see `plan-format.md`.
 
-### 5. Produire le plan d'implémentation
-Format, ordre des étapes et commandes de vérification : voir `plan-format.md`.
+### 6. Final plan validation
+Checklist (no code, coherence, anticipated tests): see `plan-format.md`.
 
-### 6. Validation finale du plan
-Checklist (pas de code, cohérence, tests anticipés) : voir `plan-format.md`.
+## Forbidden anti-patterns
 
-## Anti-patterns interdits
-
-- Plan mélangé à de l'implémentation détaillée (le plan décrit le quoi/pourquoi, pas le comment ligne à ligne).
-- Décision d'architecture sans rationale.
-- Étape trop large (« refacto l'UI ») ou qui laisse le repo cassé en cours de route.
-- Ignorer les patterns existants du projet au profit d'une approche générique.
-- Du neuf là où le besoin n'existe pas ou où le codebase, la std ou une dépendance installée répond déjà (échelle `ponytail`).
+- Plan mixed with detailed implementation (the plan describes the what/why, not the line-by-line how).
+- Architecture decision without rationale.
+- Step too broad ("refactor the UI") or that leaves the repo broken along the way.
+- Ignoring existing project patterns in favor of a generic approach.
+- New code where the need does not exist or where the codebase, std or an installed dependency already answers ( `ponytail` ladder).

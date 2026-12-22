@@ -1,42 +1,41 @@
+# Skill: Rust feature implementation (by layers)
 
-# Skill : Implémentation d'une fonctionnalité Rust (par couches)
+Philosophy: `ponytail` skill.
 
-Philosophie : skill `ponytail`.
+## Project context
 
-## Contexte projet
-
-Lire d'abord l'architecture du projet (`ARCHITECTURE.md`, `CONTEXT.md` ou `AGENTS.md`). Ce skill suppose une architecture en couches avec flux de dépendances strictement inward :
+First read the project architecture (`ARCHITECTURE.md`, `CONTEXT.md` or `AGENTS.md`). This skill assumes a layered architecture with strictly inward dependency flow:
 
 ```
-UI (présentation) → application → domaine ← infrastructure
+UI (presentation) → application → domain ← infrastructure
 ```
 
-Adapter les noms de répertoires à ceux du projet.
+Adapt directory names to those of the project.
 
-## Procédure — 5 étapes
+## Procedure — 5 steps
 
-Ordre des couches : **domaine → application → infrastructure → présentation → wiring**. Une étape = un commit potentiel ; le repo reste vert à chaque étape.
+Layer order: **domain → application → infrastructure → presentation → wiring**. One step = one potential commit; the repo stays green at each step.
 
-1. **Domaine** (`src/domain/` ou équivalent)
-2. **Application** (`src/application/` ou équivalent)
-3. **Infrastructure** (`src/infrastructure/` ou équivalent)
-4. **Présentation** (`src/presentation/` ou équivalent)
+1. **Domain** (`src/domain/` or equivalent)
+2. **Application** (`src/application/` or equivalent)
+3. **Infrastructure** (`src/infrastructure/` or equivalent)
+4. **Presentation** (`src/presentation/` or equivalent)
 5. **Wiring** (`src/main.rs`, `src/lib.rs`)
 
-Checklists détaillées de chaque étape : `layer-checklists.md`.
+Detailed checklists of each step: `layer-checklists.md`.
 
-## Tests (obligatoire)
+## Tests (mandatory)
 
-- Logique nouvelle → UT co-localisé ; comportement user-facing nouveau → scénario IT. Voir `testing.md`.
+- New logic → co-located UT; new user-facing behavior → IT scenario. See `testing.md`.
 
-## Vérification (obligatoire avant livraison)
+## Verification (mandatory before delivery)
 
-Quality gate complet : `quality-gate.md` (commandes, style, diagnostic CI).
+Complete quality gate: `quality-gate.md` (commands, style, CI diagnostic).
 
-## Anti-patterns interdits
+## Forbidden anti-patterns
 
-- Importer un crate externe dans le domaine (s'il doit rester pur).
-- Utiliser un type d'adapter externe en dehors de l'infrastructure.
-- Exposer une entité domaine à l'UI (toujours un DTO).
-- Logique métier dans les adapters ou les actions UI.
-- Nouveau constructeur qui bypass la validation (`pub fn new` infallible sur un value object validé).
+- Importing an external crate into the domain (if it must stay pure).
+- Using an external adapter type outside infrastructure.
+- Exposing a domain entity to the UI (always a DTO).
+- Business logic in adapters or UI actions.
+- New constructor that bypasses validation (`pub fn new` infallible on a validated value object).

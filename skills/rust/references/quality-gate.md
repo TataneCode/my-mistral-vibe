@@ -1,37 +1,37 @@
-# Quality gate Rust
+# Rust quality gate
 
-## Commandes de vérification (dans cet ordre)
+## Verification commands (in this order)
 
 ```bash
-cargo fmt                  # formate — aucun diff ne doit rester
-cargo clippy -- -D warnings  # lint strict : la CI traite les warnings en erreurs
-cargo test                 # tous les tests
-cargo check                # compilation rapide (vérifier le MSRV du projet)
-cargo build --release      # seulement si la livraison concerne le binaire
+cargo fmt                  # formats — no diff should remain
+cargo clippy -- -D warnings  # strict lint: CI treats warnings as errors
+cargo test                 # all tests
+cargo check                # quick compilation (verify project MSRV)
+cargo build --release      # only if delivery concerns the binary
 ```
 
-Toute livraison doit passer `fmt` + `clippy -D warnings` + `test` sans erreur.
+Any delivery must pass `fmt` + `clippy -D warnings` + `test` without error.
 
-## Règles de style générales
+## General style rules
 
-- Lire le `Cargo.toml` pour connaître l'édition et le MSRV (`rust-version`). Respecter le toolchain déclaré — pas de feature nightly ni de crates exigeant un toolchain plus récent.
-- **Gestion d'erreurs** : préférer `thiserror` pour les erreurs typées des couches métier. `anyhow` réservé au bord de `main.rs` ou aux cas vraiment transverses. Jamais de `String` dans les erreurs attendues.
-- **Async** : tout l'I/O via `tokio` (ou l'executor du projet) ; traits async avec `#[async_trait]` (ou `async fn` en trait si édition 2024/MSRV suffisant) ; features tokio minimales — ne pas activer `full` par défaut.
-- **Sécurité mémoire** : éviter les `clone()` superflus, préférer les références ; `Arc` uniquement au point d'injection DI.
-- **Noms** : suivre les conventions Rust (snake_case fonctions, PascalCase types) ; renommer plutôt que d'ajouter `#[allow(clippy::...)]`.
-- **Dépendances** : minimum nécessaire, features les plus étroites possibles.
-- **Ponytail** : le diff le plus court qui marche, une fois connu tout ce qu'il doit toucher ; commenter uniquement le why que le code ne montre pas, en une ligne. Ne jamais couper validation, gestion d'erreurs, sécurité ou accessibilité pour faire passer le gate.
+- Read `Cargo.toml` for the edition and MSRV (`rust-version`). Respect the declared toolchain — no nightly feature or crates requiring a more recent toolchain.
+- **Error handling**: prefer `thiserror` for typed errors of business layers. `anyhow` reserved for the edge of `main.rs` or truly cross-cutting cases. Never `String` in expected errors.
+- **Async**: all I/O via `tokio` (or the project's executor); async traits with `#[async_trait]` (or `async fn` in trait if edition 2024/MSRV sufficient); minimal tokio features — do not enable `full` by default.
+- **Memory security**: avoid superfluous `clone()`, prefer references; `Arc` only at the DI injection point.
+- **Names**: follow Rust conventions (snake_case functions, PascalCase types); rename rather than adding `#[allow(clippy::...)]`.
+- **Dependencies**: minimum necessary, narrowest possible features.
+- **Ponytail**: the shortest diff that works, once everything it must touch is known; comment only the `why` that the code does not show, in one line. Never cut validation, error handling, security or accessibility to pass the gate.
 
-## Échec de CI — diagnostic
+## CI failure — diagnostic
 
-1. Lire le premier message d'erreur du haut (`cargo clippy` ou `cargo test`), pas les erreurs en cascade.
-2. Reproduire localement avec la commande exacte de la CI.
-3. Corriger la cause démontrée, pas un symptôme deviné.
-4. Re-vérifier la chaîne complète avant de pousser.
+1. Read the first error message from the top (`cargo clippy` or `cargo test`), not cascading errors.
+2. Reproduce locally with the exact CI command.
+3. Fix the demonstrated cause, not a guessed symptom.
+4. Re-verify the complete chain before pushing.
 
-## Anti-patterns interdits
+## Forbidden anti-patterns
 
-- Livrer avec des warnings clippy (le projet les traite comme des erreurs).
-- Ajouter `#[allow(clippy::...)]` pour faire taire un lint sans comprendre le problème.
-- Modifier un test pour « faire passer » un refactor (un refactor ne change pas les tests).
-- Mélanger `cargo fmt` non passé et livraison dans la même PR.
+- Delivering with clippy warnings (the project treats them as errors).
+- Adding `#[allow(clippy::...)]` to silence a lint without understanding the problem.
+- Modifying a test to "make pass" a refactor (a refactor does not change tests).
+- Mixing unpassed `cargo fmt` and delivery in the same PR.

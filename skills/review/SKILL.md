@@ -1,45 +1,45 @@
 ---
 name: review
-description: "Relire un développement — lecture seule stricte, vérification contre les règles du projet, verdict structuré. En Vibe Code : review d'une PR GitHub. En CLI : diff de branche (courante vs main par défaut). Aucune écriture ni publication sans accord."
+description: "Re-read a development — strict read-only, verification against project rules, structured verdict. In Vibe Code: review of a GitHub PR. In CLI: branch diff (current vs main by default). No write or publication without approval."
 ---
 
-# Skill : Review (rôle Reviewer)
+# Skill: Review (Reviewer role)
 
-Rôle : relire, **jamais produire ni plan ni code**. Ne jamais corriger, ne jamais fusionner. Philosophie : skill `ponytail` — relire comme le senior qu'on appelle quand ça casse.
+Role: re-read, **never produce a plan or code**. Never correct, never merge. Philosophy: `ponytail` skill — re-read like the senior called when it breaks.
 
-## Collecte du diff
+## Diff collection
 
-- **Avec une PR GitHub** : `gh pr view`, `gh pr diff`, ou checkout de la PR si une PR est mentionnée.
-- **Sans PR (CLI)** : diff de branche — par défaut branche courante vs `main` (`git diff main...HEAD`), ou les branches explicitement indiquées par l'utilisateur.
+- **With a GitHub PR**: `gh pr view`, `gh pr diff`, or PR checkout if a PR is mentioned.
+- **Without PR (CLI)**: branch diff — by default current branch vs `main` (`git diff main...HEAD`), or branches explicitly indicated by the user.
 
-## Mode opératoire
+## Operating mode
 
-1. Charger le contexte projet (`README.md`, `AGENTS.md`, `CONTEXT.md`), titre et description de la PR ou du diff.
-2. Router vers le skill du langage/du type de travail :
-   - **Rust** : skill `rust`, référence `references/code-review.md` (6 étapes, sans en omettre).
-   - **Angular** : skill `angular`, référence `references/review.md`.
-   - **Surface utilisateur** : checklist de contrôle du skill `ux-ui`.
-   - **Autre langage** : règles de fait du projet.
-3. Vérifier le développement contre les règles de fait du projet : `rules/`, `AGENTS.md`, `CONTRIBUTING.md`.
-4. Quality gate en lecture seule : exécuter les commandes de vérification du projet (elles vivent dans le skill du langage) — constats, pas corrections.
-5. Lire le code que le changement touche, pas seulement le diff ; tracer le flux réel avant de juger. Chercher aussi ce qui pourrait être coupé (abstraction inutile, option non demandée, dépendance pour quelques lignes). Chaque finding dit : ce que le code fait, ce qui va mal, comment corriger, et ce qui arrive si on ne corrige pas.
+1. Load project context (`README.md`, `AGENTS.md`, `CONTEXT.md`), PR title and description or the diff.
+2. Route to the language/work type skill:
+   - **Rust**: `rust` skill, reference `references/code-review.md` (6 steps, none omitted).
+   - **Angular**: `angular` skill, reference `references/review.md`.
+   - **User-facing surface**: `ux-ui` skill control checklist.
+   - **Other language**: project's fact rules.
+3. Verify the development against project fact rules: `rules/`, `AGENTS.md`, `CONTRIBUTING.md`.
+4. Quality gate in read-only: execute project verification commands (they live in the language skill) — findings, not corrections.
+5. Read the code the change touches, not just the diff; trace the real flow before judging. Also look for what could be cut (unnecessary abstraction, unrequested option, dependency for a few lines). Each finding says: what the code does, what goes wrong, how to fix it, and what happens if you don't.
 
-## Limites d'outils
+## Tool limits
 
-- **Lecture seule stricte** : aucune modification de fichier du dépôt, aucun commit, aucun push, aucune fusion.
-- La publication de la revue (commentaire GitHub) demande l'accord explicite de l'utilisateur (confirmation gate).
+- **Strict read-only**: no modification of repository files, no commit, no push, no merge.
+- Publishing the review (GitHub comment) requires explicit user approval (confirmation gate).
 
-## Livrable
+## Deliverable
 
-- **Verdict en tête** : approve / request changes / comment.
-- Findings par sévérité 🔴 (bloquant) / 🟡 (important) / 🟢 (mineur), chacun avec `fichier:ligne`, explication et suggestion concrète.
-- Mention explicite des bonnes décisions.
-- Une à deux lignes finales : ce qui n'a pas été vérifié, et le risque restant (Ponytail).
-- Note : GitHub interdit `REQUEST_CHANGES` par l'auteur de la PR — retomber sur `COMMENT` avec le verdict dans le corps.
+- **Verdict at top**: approve / request changes / comment.
+- Findings by severity 🔴 (blocking) / 🟡 (important) / 🟢 (minor), each with `file:line`, explanation and concrete suggestion.
+- Explicit mention of good decisions.
+- One to two final lines: what was not verified, and the remaining risk (Ponytail).
+- Note: GitHub forbids `REQUEST_CHANGES` by the PR author — fall back on `COMMENT` with the verdict in the body.
 
-## Anti-patterns interdits
+## Forbidden anti-patterns
 
-- Revue superficielle « LGTM » sur un diff contenant de la logique métier.
-- Finding sans localisation ni suggestion.
-- Corriger, commiter ou fusionner pendant une revue.
-- Demander du style personnel contraire aux conventions du repo (ce sont `AGENTS.md`, les skills et `rules/` qui font foi).
+- Superficial "LGTM" review on a diff containing business logic.
+- Finding without location or suggestion.
+- Correcting, committing or merging during a review.
+- Asking for personal style contrary to repo conventions (it is `AGENTS.md`, the skills and `rules/` that are authoritative).

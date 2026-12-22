@@ -1,65 +1,64 @@
+# Skill: Rust tests
 
-# Skill : Tests Rust
+Philosophy: `ponytail` skill.
 
-Philosophie : skill `ponytail`.
+## Choose: UT or IT
 
-## Choisir : UT ou IT
-
-| Situation | Où |
+| Situation | Where |
 |---|---|
-| Logique pure (invariant, mapper, service mocké, presenter, vue pure) | **UT** — `#[cfg(test)]` dans le fichier |
-| Comportement user-facing (écran × touche × état, CLI × entrée × sortie) | **IT** — scénario dans `tests/` |
-| Bugfix de logique métier | **UT** de régression d'abord (rouge), puis correction |
-| Nouveau comportement visible à l'utilisateur | **IT** + entrée dans la matrice de couverture si elle existe |
+| Pure logic (invariant, mapper, mocked service, presenter, pure view) | **UT** — `#[cfg(test)]` in the file |
+| User-facing behavior (screen × key × state, CLI × input × output) | **IT** — scenario in `tests/` |
+| Business logic bugfix | **UT** of regression first (red), then fix |
+| New user-visible behavior | **IT** + entry in coverage matrix if one exists |
 
-## UT — conventions par couche
+## UT — conventions per layer
 
-### Domaine / logique pure
-- Tester les invariants : construction valide, rejet des entrées invalides (`new() → Err(...)`).
-- Aucun mock : le domaine est pur.
+### Domain / pure logic
+- Test invariants: valid construction, rejection of invalid inputs (`new() → Err(...)`).
+- No mock: the domain is pure.
 
 ### Services / application
-- `#[cfg_attr(test, mockall::automock)]` sur le trait de port/repository s'il n'y est pas déjà.
-- Attentes explicites : `mock.expect_xxx().with(eq(...)).returning(|_| Ok(...))`.
-- Cas : succès, erreur propagée, mappage correct.
-- Async : `#[tokio::test]`.
+- `#[cfg_attr(test, mockall::automock)]` on the port/repository trait if not already.
+- Explicit expectations: `mock.expect_xxx().with(eq(...)).returning(|_| Ok(...))`.
+- Cases: success, propagated error, correct mapping.
+- Async: `#[tokio::test]`.
 
-### Infrastructure / adapters externes
-- Pas de test contre un vrai service externe (démon, réseau) dans la suite standard.
-- Tester les mappers (type externe → domaine) avec des fixtures construites à la main.
+### Infrastructure / external adapters
+- No test against a real external service (daemon, network) in the standard suite.
+- Test mappers (external type → domain) with hand-built fixtures.
 
-### Présentation / UI
-- Tester les fonctions de rendu pur (références → widgets/struct), testables sans terminal.
-- Tester la logique de sélection, scroll, filtrage sans mock lourd.
+### Presentation / UI
+- Test pure rendering functions (references → widgets/struct), testable without terminal.
+- Test selection, scroll, filtering logic without heavy mock.
 
 ## IT — `tests/`
 
-- Construire l'application réelle via un helper `build_app()` (vrais adapters, client externe lazy — **pas de démon requis** pour le rendu et les actions).
-- Pilotage : appeler les méthodes publiques de l'app (actions, gestion de touches).
-- Rendu : backend de test du framework UI utilisé (ex. `ratatui::backend::TestBackend`), assertions sur le buffer aplati.
-- Toute fonctionnalité user-facing nouvelle → scénario ajouté à la matrice de couverture si le projet en tient une.
+- Build the real application via a `build_app()` helper (real adapters, lazy external client — **no daemon required** for rendering and actions).
+- Driving: call the app's public methods (actions, key handling).
+- Rendering: test backend of the UI framework used (e.g. `ratatui::backend::TestBackend`), assertions on flattened buffer.
+- Any new user-facing feature → scenario added to the coverage matrix if the project keeps one.
 
-## Conventions communes
+## Common conventions
 
-Paresse (`ponytail`) : toute logique risquée (branche, boucle, parser, argent, sécurité) laisse un petit test ; les changements triviaux n'en exigent pas — pas de tests de couverture sur du code sans logique.
+Lazy (`ponytail`): any risky logic (branch, loop, parser, money, security) leaves a small test; trivial changes do not require one — no coverage tests on code without logic.
 
-- Un test par comportement, nom descriptif : `rejects_empty_container_id`, pas `test_1`.
-- Arrange / Act / Assert, une assertion logique par test.
-- Bugfix : test de reproduction d'abord (rouge), puis correction.
+- One test per behavior, descriptive name: `rejects_empty_container_id`, not `test_1`.
+- Arrange / Act / Assert, one logical assertion per test.
+- Bugfix: reproduction test first (red), then fix.
 
-## Vérification
+## Verification
 
 ```bash
-cargo test                 # tout (UT + IT)
-cargo test --lib           # UT seuls
-cargo test --test <suite>  # une suite IT seule
-cargo test <name>          # un test ciblé
-cargo llvm-cov             # couverture (objectif : au moins 70 % sur la logique métier)
+cargo test                 # all (UT + IT)
+cargo test --lib           # UT only
+cargo test --test <suite>  # one IT suite only
+cargo test <name>          # one targeted test
+cargo llvm-cov             # coverage (goal: at least 70% on business logic)
 ```
 
-## Anti-patterns interdits
+## Forbidden anti-patterns
 
-- Mocker ce qu'on ne possède pas (types externes entiers) — mapper à la main dans des fixtures.
-- Tests dépendant d'un environnement externe (démon, réseau) dans la suite standard.
-- `#[ignore]` sans justification écrite.
-- Modifier un test pour « faire passer » un refactor.
+- Mocking what we do not own (whole external types) — map by hand in fixtures.
+- Tests depending on an external environment (daemon, network) in the standard suite.
+- `#[ignore]` without written justification.
+- Modifying a test to "make pass" a refactor.

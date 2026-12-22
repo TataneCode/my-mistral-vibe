@@ -1,46 +1,45 @@
+# Skill: Rust bugfix
 
-# Skill : Correction de bug Rust
+Philosophy: `ponytail` skill.
 
-Philosophie : skill `ponytail`.
+## Systematic procedure — 5 steps
 
-## Procédure systématique — 5 étapes
+### 1. Reproduce
+- Identify the minimal command that triggers the bug (`cargo test <name>`, precise scenario).
+- If the bug depends on an external service, first isolate the faulty layer via mapped tests (pure logic, mocked service) before concluding "infrastructure".
+- If impossible to reproduce, ask for exact steps rather than guessing.
 
-### 1. Reproduire
-- Identifier la commande minimale qui déclenche le bug (`cargo test <name>`, scénario précis).
-- Si le bug dépend d'un service externe, isoler d'abord la couche fautive via les tests mappés (logique pure, service mocké) avant de conclure « infrastructure ».
-- Si impossible à reproduire, demander les étapes exactes plutôt que deviner.
+### 2. Locate the faulty layer
 
-### 2. Localiser la couche fautive
-
-| Symptôme | Couche probable |
+| Symptom | Probable layer |
 |---|---|
-| Invariant violé, donnée invalide acceptée | Domaine / types métier |
-| Mauvais DTO, logique de service incorrecte | Application / services |
-| Erreur externe mal convertie, mapping faux | Infrastructure / adapters |
-| Rendu, sélection, touches, état d'écran | Présentation / UI |
+| Violated invariant, invalid data accepted | Domain / business types |
+| Wrong DTO, incorrect service logic | Application / services |
+| Mishandled external error, wrong mapping | Infrastructure / adapters |
+| Rendering, selection, keys, screen state | Presentation / UI |
 | Configuration, wiring, DI | Composition root (`main.rs`, `lib.rs`) |
 
-La correction se fait **dans la couche fautive**, jamais en compensant dans une couche voisine.
+The fix is done **in the faulty layer**, never by compensating in a neighboring layer.
 
-### 3. Écrire le test de régression d'abord
-- Test co-localisé dans le fichier de la couche, nom décrivant le bug (`rejects_zero_port_mapping`).
-- Vérifier qu'il échoue avant la correction (rouge), sinon il ne teste rien.
+### 3. Write the regression test first
+- Co-located test in the layer's file, name describing the bug (`rejects_zero_port_mapping`).
+- Verify it fails before the fix (red), otherwise it tests nothing.
 
-### 4. Corriger au plus petit périmètre
-- Avant d'éditer : `grep` tous les appelants de la fonction touchée ; corriger la cause racine une seule fois dans le code partagé, jamais un patch par symptôme.
-- Changement minimal dans la couche identifiée.
-- Ne pas « améliorer » du code adjacent pendant un bugfix.
-- Si la correction exige un refactor, le découper : bugfix d'abord, refactor ensuite.
-- Le code déplacé/fusionné garde sa gestion d'erreurs et sa validation.
+### 4. Fix at the smallest scope
+- Before editing: `grep` all callers of the touched function; fix the root cause once in shared code, never a patch per symptom.
+- Minimal change in the identified layer.
+- Do not "improve" adjacent code during a bugfix.
+- If the fix requires a refactor, split it: bugfix first, refactor after.
+- Moved/merged code keeps its error handling and validation.
 
-### 5. Vérifier la chaîne complète
+### 5. Verify the complete chain
 
 ```bash
 cargo fmt && cargo clippy -- -D warnings && cargo test
 ```
 
-## Anti-patterns interdits
+## Forbidden anti-patterns
 
-- Corriger le symptôme dans l'UI alors que la cause est en dessous (ex. catcher une erreur plus tôt pour la masquer).
-- Ajouter un `unwrap()`/`expect()` de convenance pour « débloquer ».
-- Pousser sans test de régression pour un bug de logique métier.
+- Fixing the symptom in the UI while the cause is underneath (e.g. catching an error earlier to mask it).
+- Adding a convenience `unwrap()`/`expect()` to "unblock".
+- Pushing without a regression test for a business logic bug.

@@ -1,29 +1,29 @@
 ---
 name: rust
-description: "Point d'entrée unique pour tout travail Rust — architecture en couches DDD (UI → application → domaine ← infrastructure), implémentation de fonctionnalité, bugfix, refactoring, tests, dépendances Cargo, revue de PR, quality gate. Utiliser pour toute tâche Rust, quelque soit le rôle : le routing ci-dessous charge la référence adaptée. Détail : references/architecture-planning.md, feature-ddd.md, bugfix.md, refactoring.md, testing.md, dependency.md, code-review.md, quality-gate.md."
+description: "Single entry point for any Rust work — DDD layered architecture (UI → application → domain ← infrastructure), feature implementation, bugfix, refactoring, tests, Cargo dependencies, PR review, quality gate. Use for any Rust task, whatever the role: the routing below loads the adapted reference. Detail: references/architecture-planning.md, feature-ddd.md, bugfix.md, refactoring.md, testing.md, dependency.md, code-review.md, quality-gate.md."
 ---
 
-# Skill : Rust (point d'entrée, routing par situation)
+# Skill: Rust (entry point, routing by situation)
 
-Philosophie : skill `ponytail`.
+Philosophy: `ponytail` skill.
 
 ## Routing
 
-- **Planifier / concevoir une fonctionnalité** → `references/architecture-planning.md` (6 étapes ; livrable : `plan-format.md`).
-- **Implémenter une fonctionnalité** → `references/feature-ddd.md` (ordre des couches ; checklists détaillées : `layer-checklists.md`).
-- **Corriger un bug / test rouge** → `references/bugfix.md` (reproduire, localiser la couche fautive, test de régression d'abord).
-- **Refactoriser sans changer le comportement** → `references/refactoring.md` (baseline, pas atomiques, APIs publiques).
-- **Écrire des tests** → `references/testing.md` (UT vs IT, conventions par couche).
-- **Ajouter / mettre à jour une dépendance Cargo** → `references/dependency.md` (justification, MSRV, features minimales).
-- **Relire une PR** → `references/code-review.md` (6 étapes, examen par couche, verdict).
-- **Quality gate / échec de CI** → `references/quality-gate.md` (commandes, style, diagnostic).
+- **Plan/design a feature** → `references/architecture-planning.md` (6 steps; deliverable: `plan-format.md`).
+- **Implement a feature** → `references/feature-ddd.md` (layer order; detailed checklists: `layer-checklists.md`).
+- **Fix a bug / red test** → `references/bugfix.md` (reproduce, locate the faulty layer, regression test first).
+- **Refactor without changing behavior** → `references/refactoring.md` (baseline, atomic steps, public APIs).
+- **Write tests** → `references/testing.md` (UT vs IT, conventions per layer).
+- **Add / update a Cargo dependency** → `references/dependency.md` (justification, MSRV, minimal features).
+- **Review a PR** → `references/code-review.md` (6 steps, layer-by-layer examination, verdict).
+- **Quality gate / CI failure** → `references/quality-gate.md` (commands, style, diagnostic).
 
-## Règles partagées (toutes les références y obéissent)
+## Shared rules (all references obey them)
 
-- Architecture en couches, flux de dépendances strictement inward : `UI (présentation) → application → domaine ← infrastructure`. Le code va dans la couche/module le plus interne qui le concerne. Adapter les noms de répertoires à ceux du projet.
-- Lire d'abord l'architecture du projet (`README.md`, `AGENTS.md`, `CONTEXT.md`, `ARCHITECTURE.md`) et s'y conformer.
-- Le domaine reste pur : **zéro crate externe** (`thiserror` toléré pour les erreurs).
-- Erreurs typées (`thiserror`) côté métier ; jamais de `unwrap()`/`expect()` hors tests sur un chemin d'erreur ; renommer plutôt que d'ajouter `#[allow]`.
-- Quality gate obligatoire avant toute livraison : `references/quality-gate.md` (`cargo fmt`, `cargo clippy -- -D warnings`, `cargo test`).
-- Toute logique non triviale (branche, boucle, parser, argent, sécurité) laisse un petit test.
-- Jamais une dépendance pour quelques lignes, ni une qui force le domaine ou relève le MSRV.
+- Layered architecture, dependency flow strictly inward: `UI (presentation) → application → domain ← infrastructure`. Code goes in the most inner layer/module that concerns it. Adapt directory names to those of the project.
+- Read the project architecture first (`README.md`, `AGENTS.md`, `CONTEXT.md`, `ARCHITECTURE.md`) and conform to it.
+- The domain stays pure: **zero external crate** (`thiserror` tolerated for errors).
+- Typed errors (`thiserror`) on the business side; never `unwrap()`/`expect()` outside tests on an error path; rename rather than adding `#[allow]`.
+- Quality gate mandatory before any delivery: `references/quality-gate.md` (`cargo fmt`, `cargo clippy -- -D warnings`, `cargo test`).
+- Any non-trivial logic (branch, loop, parser, money, security) leaves a small test.
+- Never a dependency for a few lines, nor one that forces the domain or raises the MSRV.

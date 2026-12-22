@@ -1,39 +1,38 @@
+# Skill: Cargo dependency management
 
-# Skill : Gestion des dépendances Cargo
+## Systematic procedure — 5 steps
 
-## Procédure systématique — 5 étapes
+### 1. Justify the dependency
+- Answer before adding: what problem cannot be solved with std or existing crates?
+- Verify if a crate already present covers the need.
+- Never a dependency for a few lines implementable by hand (`ponytail`): it is the signal that the need does not exist.
 
-### 1. Justifier la dépendance
-- Répondre avant d'ajouter : quel problème ne peut pas être résolu avec la std ou les crates existantes ?
-- Vérifier si un crate déjà présent couvre le besoin.
-- Jamais une dépendance pour quelques lignes implémentables à la main (`ponytail`) : c'est le signal que le besoin n'existe pas.
+### 2. Project constraints
+- Read the MSRV in `Cargo.toml` (`rust-version`): verify that the crate (and its version) supports this toolchain.
+- Note the project edition (2018 / 2021 / 2024).
+- If the project has a pure domain layer: it stays at **zero external crate** (`thiserror` tolerated for errors). Never a new dependency used by the domain.
 
-### 2. Contraintes du projet
-- Lire le MSRV dans `Cargo.toml` (`rust-version`) : vérifier que le crate (et sa version) supporte ce toolchain.
-- Noter l'édition du projet (2018 / 2021 / 2024).
-- Si le projet a une couche domaine pure : celle-ci reste à **zéro crate externe** (éventuellement `thiserror` toléré pour les erreurs). Jamais de nouvelle dépendance utilisée par le domaine.
+### 3. Declare with minimal features
+- Explicitly list features (e.g. tokio limited to `rt-multi-thread, macros, sync, time` — not `full`).
+- Minor-constrained version (`"0.30"`, not `"*"` or unnecessarily wide `^`).
+- Dev-dependencies separate (`mockall`, `tokio-test`, etc.).
 
-### 3. Déclarer avec les features minimales
-- Lister explicitement les features (ex. tokio limité à `rt-multi-thread, macros, sync, time` — pas de `full`).
-- Version contrainte mineure (`"0.30"`, pas `"*"` ni `^` large inutile).
-- Dev-dependencies séparées (`mockall`, `tokio-test`, etc.).
-
-### 4. Verrouiller et vérifier
+### 4. Lock and verify
 ```bash
-cargo update -p <crate>       # ou ajout manuel + cargo build
-cargo check                   # résolution + compilation MSRV
+cargo update -p <crate>       # or manual add + cargo build
+cargo check                   # resolution + MSRV compilation
 cargo clippy -- -D warnings
 cargo test
 ```
-- `Cargo.lock` est commité : l'inclure dans le commit.
-- Vérifier qu'aucune feature d'un crate existant n'a été élargie au passage (`cargo tree -e features` si doute).
+- `Cargo.lock` is committed: include it in the commit.
+- Verify that no feature of an existing crate was widened along the way (`cargo tree -e features` if in doubt).
 
-### 5. Documenter dans Cargo.toml
-- Regrouper par rôle avec commentaires, comme l'existant (`# TUI Framework`, `# Async Runtime`, `# Error Handling`...).
+### 5. Document in Cargo.toml
+- Group by role with comments, as existing (`# TUI Framework`, `# Async Runtime`, `# Error Handling`...).
 
-## Anti-patterns interdits
+## Forbidden anti-patterns
 
-- Ajouter un crate « au cas où » ou pour une seule fonction triviale implémentable en quelques lignes.
-- Élargir des features (`default-features = true` implicite + features larges) sans nécessité.
-- Mettre à jour des dépendances non liées à la tâche dans le même commit.
-- Introduire une dépendance qui force le domaine ou relève le MSRV.
+- Adding a crate "just in case" or for a single trivial function implementable in a few lines.
+- Widening features (`default-features = true` implicit + broad features) without necessity.
+- Updating unrelated dependencies in the same commit.
+- Introducing a dependency that forces the domain or raises the MSRV.

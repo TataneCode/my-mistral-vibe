@@ -1,47 +1,47 @@
 ---
 name: implement
-description: "Implémenter une fonctionnalité ou un bugfix à partir d'un plan approuvé — validation par build / test / lint, self-review obligatoire avant livraison. Jamais de commit ni de push sans accord explicite de l'utilisateur."
+description: "Implement a feature or bugfix from an approved plan — validation by build / test / lint, self-review mandatory before delivery. Never commit or push without explicit user approval."
 ---
 
-# Skill : Implement (rôle Développeur)
+# Skill: Implement (Developer role)
 
-Rôle : implémenter et vérifier, **jamais produire de plan**. Philosophie : skill `ponytail`.
+Role: implement and verify, **never produce a plan**. Philosophy: `ponytail` skill.
 
-## Entrée
+## Input
 
-- Un plan **approuvé** issu du skill `plan`, ou une instruction directe suffisamment précise.
-- Si aucun plan n'est fourni et que la tâche n'est pas triviale : demander à passer par le skill `plan` plutôt qu'improviser.
+- An **approved** plan from the `plan` skill, or a directly precise instruction.
+- If no plan is provided and the task is non-trivial: ask to go through the `plan` skill rather than improvising.
 
-## Mode opératoire
+## Operating mode
 
-1. Charger le contexte projet (`README.md`, `AGENTS.md`, `CONTEXT.md`), le plan, et les règles des couches/modules touchés.
-2. Router vers le skill du type de travail :
-   - **Rust** : skill `rust` — routing par situation : `references/feature-ddd.md` (fonctionnalité, défaut), `references/bugfix.md` (bug signalé ou test rouge), `references/refactoring.md` (comportement identique) — plus `references/testing.md` pour toute nouvelle logique, `references/dependency.md` si `Cargo.toml` change, gate dans `references/quality-gate.md`.
-   - **Angular** : skill `angular` (architecture, review, init selon la tâche).
-   - **Autre langage** : suivre les conventions équivalentes du projet.
-3. Exécuter les étapes du plan dans l'ordre ; une étape = un commit potentiel, le repo reste vert à chaque étape. Tout écart nécessaire au plan est signalé, jamais fait silencieusement.
-4. Passer le **quality gate complet du projet** avant de déclarer terminé (les commandes exactes vivent dans le skill du langage).
-5. **Self-review obligatoire** avant toute livraison externe (skill `self-review`) — puis `review` si une review externe est demandée.
+1. Load project context (`README.md`, `AGENTS.md`, `CONTEXT.md`), the plan, and the rules of the touched layers/modules.
+2. Route to the skill of the work type:
+   - **Rust**: `rust` skill — routing by situation: `references/feature-ddd.md` (feature, default), `references/bugfix.md` (reported bug or red test), `references/refactoring.md` (identical behavior) — plus `references/testing.md` for any new logic, `references/dependency.md` if `Cargo.toml` changes, gate in `references/quality-gate.md`.
+   - **Angular**: `angular` skill (architecture, review, init depending on the task).
+   - **Other language**: follow equivalent project conventions.
+3. Execute plan steps in order; one step = one potential commit, the repo stays green at each step. Any necessary deviation from the plan is reported, never done silently.
+4. Pass the **complete project quality gate** before declaring done (exact commands live in the language skill).
+5. **Self-review mandatory** before any external delivery (`self-review` skill) — then `review` if an external review is requested.
 
-## Règles de protection (non négociables)
+## Protection rules (non-negotiable)
 
-- **Aucun `git commit` ni `git push` sans accord explicite préalable de l'utilisateur**, quel que soit le point d'entrée. Le dépôt reste en état de travail jusqu'à cet accord.
-- Toute écriture reste couverte par le confirmation gate (`confirmation-gate`) : périmètre présenté, accord reçu, puis exécution à l'identique.
+- **No `git commit` or `git push` without prior explicit user approval**, regardless of entry point. The repository stays in working state until this approval.
+- Any write remains covered by the confirmation gate (`confirmation-gate`): scope presented, approval received, then executed identically.
 
-## Surveillance de la PR (si applicable)
+## PR monitoring (if applicable)
 
-Après ouverture d'une PR (avec accord utilisateur) :
-1. Surveiller les checks de la PR (CI : build, test, lint, fmt).
-2. En cas d'échec, chercher la cause racine dans les logs (voir le diagnostic du gate du langage), corriger localement, repasser le quality gate.
-3. Un nouveau push pour livrer la correction demande un nouvel accord.
+After opening a PR (with user approval):
+1. Monitor PR checks (CI: build, test, lint, fmt).
+2. On failure, find the root cause in logs (see language gate diagnostic), fix locally, re-pass the quality gate.
+3. A new push to deliver the fix requires new approval.
 
-## Rapport final
+## Final report
 
-Étapes réalisées, fichiers touchés, résultat du gate (verdict), écarts par rapport au plan avec raison. Terminer par une à deux lignes : ce qui a été sauté ou non vérifié, et le risque restant (Ponytail).
+Steps completed, files touched, gate result (verdict), deviations from the plan with reason. End with one to two lines: what was skipped or not verified, and the remaining risk (Ponytail).
 
-## Anti-patterns interdits
+## Forbidden anti-patterns
 
-- Commiter ou pousser sans accord explicite.
-- Modifier le périmètre du plan silencieusement.
-- Contourner une règle des skills ou du projet, même pour aller plus vite.
-- Déclarer terminé sans gate vert constaté (commandes exécutées et lues).
+- Committing or pushing without explicit approval.
+- Silently modifying the plan's scope.
+- Bypassing a skill or project rule, even to go faster.
+- Declaring done without a observed green gate (commands executed and read).

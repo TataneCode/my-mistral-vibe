@@ -1,38 +1,38 @@
 ---
 name: self-review
-description: "Relire son propre diff avant de demander une review externe — checklist projet, vérification des imports inter-couches, quality gate local. Utiliser systématiquement après implement et avant review ou une demande de review à un humain. Le filtre anti-bruit qui économise le plus de contexte."
+description: "Re-read your own diff before asking for an external review — project checklist, inter-layer import verification, local quality gate. Use systematically after implement and before review or a request for review from a human. The noise filter that saves the most context."
 ---
 
-# Skill : Self-review (relire son propre travail)
+# Skill: Self-review (re-read your own work)
 
-## Objectif
+## Objective
 
-Filtrer le bruit avant une review externe : la plupart des findings d'une review sont détectables seul en 2 minutes. Un self-review systématique réduit le contexte consommé par `review` et le nombre d'allers-retours. Philosophie : skill `ponytail`.
+Filter noise before an external review: most findings from a review are detectable alone in 2 minutes. A systematic self-review reduces the context consumed by `review` and the number of back-and-forths. Philosophy: `ponytail` skill.
 
-## Procédure
+## Procedure
 
-1. **Lister le diff** : `git status` + `git diff` (unstaged) ou `git diff main...HEAD` (branche complète). Lire chaque fichier modifié **en entier**.
-2. **Vérifier le périmètre** : le diff fait-il exactement ce que la tâche demandait ? Tout changement non lié est retiré ou signalé — jamais « au passage ».
-3. **Checklist projet** (règles de blocage du projet — `rules/`, `AGENTS.md`, `CONTRIBUTING.md`) :
-   - Flux de dépendances : aucun import d'une couche interne depuis une couche externe (`grep -rn "use crate::"` ou équivalent sur les fichiers modifiés).
-   - Domaine/métier : invariants dans les types, pas d'I/O, pas de dépendance externe si interdit.
-   - Services : stateless, DTO dédiés, erreurs typées.
-   - Infrastructure : types externes confinés, conversion d'erreurs propre.
-   - Présentation : logique métier absente de l'UI, erreurs catchées et affichées.
-   - Transverse : pas de `unwrap()`/`expect()` ajouté hors tests sur chemin d'erreur ; pas de `#[allow]` ajouté pour contourner un lint (renommer/refactoriser à la place).
-   - Ponytail (`ponytail`) : l'existant du repo est réutilisé avant d'écrire du neuf ; tout ajout non exigé par la tâche est retiré ; le code déplacé garde ses erreurs et sa validation.
-4. **Vérifier les tests** : logique nouvelle = test co-localisé ; comportement user-facing nouveau = scénario IT ; bugfix = test de régression qui échouait avant la correction. Logique risquée sans test = finding.
-5. **Passer le quality gate local du langage** (détail dans le skill du langage ; Rust : skill `rust`, `references/quality-gate.md` — `cargo fmt`, `cargo clippy -- -D warnings`, `cargo test`). Tout rouge → corriger avant de continuer. **Ne jamais déclarer « ça marche » sans preuve exécutée.**
-6. **Rédiger le bilan** : ce qui a été vérifié, ce qui a été sauté ou non vérifié, tout risque à connaître, et les points ouverts (ex. test IT à ajouter, point à discuter en review).
+1. **List the diff**: `git status` + `git diff` (unstaged) or `git diff main...HEAD` (complete branch). Read each modified file **in full**.
+2. **Verify scope**: does the diff do exactly what the task asked? Any unrelated change is removed or reported — never "along the way".
+3. **Project checklist** (project blocking rules — `rules/`, `AGENTS.md`, `CONTRIBUTING.md`):
+   - Dependency flow: no import of an inner layer from an outer layer (`grep -rn "use crate::"` or equivalent on modified files).
+   - Domain/business: invariants in types, no I/O, no external dependency if forbidden.
+   - Services: stateless, dedicated DTOs, typed errors.
+   - Infrastructure: external types confined, clean error conversion.
+   - Presentation: business logic absent from UI, errors caught and displayed.
+   - Cross-cutting: no `unwrap()`/`expect()` added outside tests on an error path; no `#[allow]` added to bypass a lint (rename/refactor instead).
+   - Ponytail (`ponytail`): existing repo code is reused before writing new; any addition not required by the task is removed; moved code keeps its errors and validation.
+4. **Verify tests**: new logic = co-located test; new user-facing behavior = IT scenario; bugfix = regression test that failed before the fix. Risky logic without test = finding.
+5. **Pass the local language quality gate** (detail in the language skill; Rust: `rust` skill, `references/quality-gate.md` — `cargo fmt`, `cargo clippy -- -D warnings`, `cargo test`). Anything red → fix before continuing. **Never declare "it works" without executed proof.**
+6. **Write the report**: what was verified, what was skipped or not verified, any risk to know, and open points (e.g. IT test to add, point to discuss in review).
 
-## Quand s'arrêter
+## When to stop
 
-- Le gate est vert et la checklist est cochée → le diff est prêt pour `review` ou une review humaine.
-- Un point de la checklist révèle un doute structurel → corriger, ou le noter explicitement pour la review (ne pas le cacher).
+- The gate is green and the checklist is checked → the diff is ready for `review` or a human review.
+- A checklist point reveals a structural doubt → fix, or note it explicitly for the review (do not hide it).
 
-## Anti-patterns interdits
+## Forbidden anti-patterns
 
-- Self-review « de mémoire » sans relire le diff.
-- Tests verts mais lint non passé (le gate est un tout).
-- Corriger un finding de review en « commit rapide » sans repasser le self-review complet.
-- Demander une review externe pour un diff qui n'a pas passé le gate local.
+- Self-review "from memory" without re-reading the diff.
+- Green tests but lint not passed (the gate is a whole).
+- Fixing a review finding in a "quick commit" without re-passing the complete self-review.
+- Asking for an external review for a diff that has not passed the local gate.

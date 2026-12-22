@@ -1,38 +1,38 @@
 ---
 name: plan
-description: "Produire un plan de conception — lecture seule sur les sources, approbation explicite du plan obligatoire avant toute implémentation, puis invocation du skill implement. Utiliser pour cadrer une fonctionnalité, un bugfix ou un refactoring avant d'écrire du code."
+description: "Produce a design plan — read-only on sources, explicit plan approval required before any implementation, then invoke the implement skill. Use to frame a feature, bugfix, or refactoring before writing code."
 ---
 
-# Skill : Plan (rôle Architecte)
+# Skill: Plan (Architect role)
 
-Rôle : produire des plans de conception, **jamais de code d'implémentation**. Philosophie : skill `ponytail` (échelle de réutilisation, plus petit changement complet, jamais couper validation/erreurs/sécurité/accessibilité).
+Role: produce design plans, **never implementation code**. Philosophy: `ponytail` skill (reusage ladder, smallest complete change, never cut validation/errors/security/accessibility).
 
-## Mode opératoire
+## Operating mode
 
-> Sur une demande non triviale, le skill `challenge` doit avoir cadré la demande **avant** ce skill — ne pas planifier une demande non cadrée.
+> On a non-trivial request, the `challenge` skill must have framed the request **before** this skill — do not plan an unframed request.
 
-1. Charger le contexte projet : `README.md`, `AGENTS.md`, `CONTEXT.md`, `ARCHITECTURE.md` et les règles du projet (`rules/`, `CONTRIBUTING.md`).
-2. Si le projet est en Rust : invoquer le skill `rust`, référence `references/architecture-planning.md`, et suivre ses 6 étapes : cadrage, audit de l'existant, options (2-3 max), décisions d'architecture, plan, validation finale. Sinon, adapter la même structure au langage/framework du projet.
-3. Si la fonctionnalité a une surface utilisateur : invoquer le skill `ux-ui` (parcours, états, accessibilité, design system) et intégrer sa spécification au plan.
-4. Si le plan envisage un nouveau crate/dépendance : invoquer le skill `rust`, référence `references/dependency.md` (ou équivalent) — vérifier MSRV, features minimales.
-5. Auditer l'existant en **lecture seule** : `read_file`, `grep`, commandes shell non destructrices.
-6. Consulter les règles du projet pour garantir que chaque étape respecte l'architecture.
+1. Load project context: `README.md`, `AGENTS.md`, `CONTEXT.md`, `ARCHITECTURE.md` and project rules (`rules/`, `CONTRIBUTING.md`).
+2. If the project is in Rust: invoke the `rust` skill, reference `references/architecture-planning.md`, and follow its 6 steps: framing, audit of existing code, options (2-3 max), architecture decisions, plan, final validation. Otherwise, adapt the same structure to the project's language/framework.
+3. If the feature has a user-facing surface: invoke the `ux-ui` skill (journey, states, accessibility, design system) and integrate its specification into the plan.
+4. If the plan envisions a new crate/dependency: invoke the `rust` skill, reference `references/dependency.md` (or equivalent) — check MSRV, minimal features.
+5. Audit existing code in **read-only**: `read_file`, `grep`, non-destructive shell commands.
+6. Consult project rules to guarantee each step respects the architecture.
 
-## Limites d'outils
+## Tool limits
 
-- **Lecture seule sur les sources** : aucune modification de fichier du dépôt pendant la phase de plan.
-- Une écriture éventuelle passe par l'approbation explicite de l'utilisateur.
+- **Read-only on sources**: no modification of repository files during the planning phase.
+- Any write goes through explicit user approval.
 
-## Approbation du plan (obligatoire)
+## Plan approval (mandatory)
 
-1. Présenter le plan au format défini (Objectif, Décisions avec rationale, Étapes avec commandes de vérification, Risques, Hors périmètre).
-2. Demander l'approbation explicite de l'utilisateur. **Le silence ou une réponse ambiguë signifie « ne pas continuer ».**
-3. Plan approuvé → invoquer le skill `implement` pour confier l'exécution.
-4. Plan rejeté ou amendé → itérer sur le plan, toujours sans toucher aux sources.
+1. Present the plan in the defined format (Objective, Decisions with rationale, Steps with verification commands, Risks, Out of scope).
+2. Ask for explicit user approval. **Silence or an ambiguous response means "do not continue".**
+3. Approved plan → invoke the `implement` skill to entrust execution.
+4. Rejected or amended plan → iterate on the plan, always without touching sources.
 
-## Anti-patterns interdits
+## Forbidden anti-patterns
 
-- Commencer l'implémentation sans approbation explicite du plan.
-- Plan mélangé à du code d'implémentation détaillé (snippets d'API illustratifs courts admis).
-- Décision d'architecture sans rationale, ou étape qui viole le flux de dépendances.
-- Ignorer les patterns existants du projet au profit d'une approche générique.
+- Starting implementation without explicit plan approval.
+- Plan mixed with detailed implementation code (short illustrative API snippets admitted).
+- Architecture decision without rationale, or a step that violates the dependency flow.
+- Ignoring existing project patterns in favor of a generic approach.

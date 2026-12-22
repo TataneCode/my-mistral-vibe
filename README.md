@@ -1,31 +1,31 @@
 # my-mistral-vibe
 
-Configuration des skills de l'agentique Vibe pour Mistral AI.
+Configuration of Vibe agentic skills for Mistral AI.
 
-## Contenu
+## Content
 
-- `HARNAIS.md` — document de référence décrivant l'architecture du harnais, les skills, leurs rôles et la chaîne d'invocation
-- `skills/` — les 24 fichiers de skills (11 SKILL.md + 13 fichiers de références)
+- `HARNESS.md` — reference document describing the harness architecture, skills, their roles and the invocation chain
+- `skills/` — the 24 skill files (11 SKILL.md + 13 reference files)
 
 ## Structure
 
 ```
 skills/
-├── challenge/          # Cadrage avant planification
-├── plan/               # Plans de conception (rôle Architecte)
-├── implement/          # Implémentation (rôle Développeur)
-├── review/             # Revue de code (rôle Reviewer)
-├── self-review/        # Relecture de son propre diff
-├── audit/              # Analyse de zone de code
-├── confirmation-gate/  # Confirmation avant écriture
-├── ponytail/           # Philosophie senior dev paresseux
-├── ux-ui/              # Qualité d'interface (agnostic framework)
-├── angular/            # Point d'entrée Angular V22+
+├── challenge/          # Framing before planning
+├── plan/               # Design plans (Architect role)
+├── implement/          # Implementation (Developer role)
+├── review/             # Code review (Reviewer role)
+├── self-review/        # Re-reading your own diff
+├── audit/              # Code area analysis
+├── confirmation-gate/  # Confirmation before writing
+├── ponytail/           # Lazy senior dev philosophy
+├── ux-ui/              # Interface quality (framework-agnostic)
+├── angular/            # Angular V22+ entry point
 │   └── references/     # architecture.md, review.md, init.md
-└── rust/               # Point d'entrée Rust
-    └── references/     # 10 fichiers de référence (planning, DDD, bugfix, etc.)
+└── rust/               # Rust entry point
+    └── references/     # 10 reference files (planning, DDD, bugfix, etc.)
 ```
 
-## Restauration
+## Restoration
 
-Pour restaurer cette configuration sur un nouveau compte Vibe, copier le contenu de `skills/` dans le répertoire `skills/` du compte.
+To restore this configuration on a new Vibe account, copy the content of `skills/` into the account's `skills/` directory.

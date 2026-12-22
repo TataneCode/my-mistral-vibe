@@ -1,30 +1,30 @@
 ---
 name: ux-ui
-description: "Concevoir et contrôler la qualité des interfaces, agnostique du framework — parcours utilisateur, hiérarchie visuelle, états (vide/chargement/erreur), accessibilité, densité, design system. Utiliser dès qu'une fonctionnalité a une surface utilisateur : en conception via plan, en contrôle via review ou audit, avant d'écrire le code UI. Inspiré de ui-ux-pro-max-skill."
+description: "Design and control interface quality, framework-agnostic — user journey, visual hierarchy, states (empty/loading/error), accessibility, density, design system. Use as soon as a feature has a user-facing surface: in design via plan, in control via review or audit, before writing UI code. Inspired by ui-ux-pro-max-skill."
 ---
 
-# Skill : UX/UI (qualité d'interface, agnostique)
+# Skill: UX/UI (interface quality, agnostic)
 
-Rôle : décider de la qualité d'une interface avant qu'elle soit codée, et la contrôler après. Philosophie : skill `ponytail` — le plus petit design qui fait le travail ; l'accessibilité n'est jamais sur le billot.
+Role: decide interface quality before it is coded, and control it after. Philosophy: `ponytail` skill — the smallest design that does the job; accessibility is never on the chopping block.
 
-## En conception (via plan)
+## In design (via plan)
 
-1. **Parcours** : qui fait quoi, en combien d'étapes. La version la plus courte gagne ; chaque étape supplémentaire doit se justifier.
-2. **Hiérarchie** : une action primaire par écran ; les autres actions sont secondaires ou masquées.
-3. **États** : chaque écran a ses états vide, chargement, erreur, partiel. Concevoir les quatre, sinon ils seront improvisés.
-4. **Accessibilité (non négociable)** : contrastes AA, focus visible, navigation clavier, labels sur toute entrée, tailles de cible tactiles.
-5. **Feedback** : chaque action utilisateur a une réponse visible immédiate (optimiste ou spinner, jamais de silence).
-6. **Cohérence** : réutiliser les composants, tokens et patterns du design system existant avant d'en introduire (échelle `ponytail`).
-7. **Contenu** : textes rédigés (labels, erreurs, aides) ; pas de lorem ipsum ni de placeholder technique.
+1. **Journey**: who does what, in how many steps. The shortest version wins; each additional step must justify itself.
+2. **Hierarchy**: one primary action per screen; other actions are secondary or hidden.
+3. **States**: each screen has empty, loading, error, partial states. Design the four, otherwise they will be improvised.
+4. **Accessibility (non-negotiable)**: AA contrasts, visible focus, keyboard navigation, labels on every input, touch target sizes.
+5. **Feedback**: every user action has an immediate visible response (optimistic or spinner, never silence).
+6. **Coherence**: reuse existing design system components, tokens and patterns before introducing new ones (`ponytail` ladder).
+7. **Content**: written texts (labels, errors, helps); no lorem ipsum or technical placeholder.
 
-## En contrôle (via review / audit)
+## In control (via review / audit)
 
-- Le parcours implémenté est-il celui conçu ?
-- Les quatre états existent-ils et sont-ils atteignables ?
-- Checklist accessibilité repassée sur l'écran réel (rendu, pas seulement le code).
-- Densité : l'écran fait-il plus que la tâche demandée ? Ce qui n'est pas exigé est signalé à couper.
-- Verdict : ce qui est bien fait, puis findings avec localisation et correction concrète.
+- Is the implemented journey the designed one?
+- Do the four states exist and are they reachable?
+- Accessibility checklist re-passed on the real screen (rendered, not just code).
+- Density: does the screen do more than the requested task? What is not required is flagged to cut.
+- Verdict: what is well done, then findings with location and concrete correction.
 
-## Livrable en conception
+## Deliverable in design
 
-Une spécification courte : parcours, écrans, les quatre états par écran, composants et tokens du design system à réutiliser, et une ligne sur ce qui est volontairement écarté.
+A short specification: journey, screens, the four states per screen, design system components and tokens to reuse, and one line on what is voluntarily discarded.

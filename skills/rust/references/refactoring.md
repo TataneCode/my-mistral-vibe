@@ -1,21 +1,20 @@
+# Skill: Rust refactoring
 
-# Skill : Refactorisation Rust
+Philosophy: `ponytail` skill.
 
-Philosophie : skill `ponytail`.
+## Systematic procedure — 6 steps
 
-## Procédure systématique — 6 étapes
+1. **Establish baseline**: `cargo test && cargo clippy -- -D warnings` before any change. If not green, stop and report it.
+2. **Map usages**: `grep -rn "<symbol>" src/` for any moved symbol. List all call sites before touching code.
+3. **Small atomic steps**: one refactor = one commit. Typical order:
+   - Extraction: create the new module → move the code → temporarily re-export if useful (`pub use`) → update `mod.rs` → remove temporary re-exports.
+   - Inter-module move: the type goes in the most inner module/layer that concerns it.
+   - Renaming: `cargo clippy` guides toward unnecessary `#[allow]` to remove.
+4. **Preserve public APIs**: verify `src/lib.rs` — it is the public boundary; anything not re-exported can be renamed freely.
+5. **Verify at each step**: quick `cargo check` after each move, complete suite (`fmt`, `clippy -D warnings`, `test`) at the end.
+6. **Document**: if the refactor is significant, add a dated note listing before/after files.
 
-1. **Établir la baseline** : `cargo test && cargo clippy -- -D warnings` avant tout changement. Si ce n'est pas vert, arrêter et le signaler.
-2. **Cartographier les usages** : `grep -rn "<symbole>" src/` pour tout symbole déplacé. Lister tous les sites d'appel avant de toucher au code.
-3. **Petits pas atomiques** : un refactor = un commit. Ordre typique :
-   - Extraction : créer le nouveau module → déplacer le code → réexporter temporairement si utile (`pub use`) → mettre à jour les `mod.rs` → supprimer les réexports temporaires.
-   - Déplacement inter-modules : le type va dans le module/la couche la plus interne qui le concerne.
-   - Renommage : `cargo clippy` guide vers les `#[allow]` devenues inutiles à supprimer.
-4. **Préserver les APIs publiques** : vérifier `src/lib.rs` — c'est la frontière publique ; tout ce qui n'est pas réexporté peut être renommé librement.
-5. **Vérifier à chaque étape** : `cargo check` rapide après chaque déplacement, suite complète (`fmt`, `clippy -D warnings`, `test`) à la fin.
-6. **Documenter** : si le refactor est significatif, ajouter une note datée listant les fichiers avant/après.
-
-## Vérification finale
+## Final verification
 
 ```bash
 cargo fmt
@@ -23,11 +22,11 @@ cargo clippy -- -D warnings
 cargo test
 ```
 
-Aucun test ne doit être modifié pour « faire passer » : si un test change, c'est un changement de comportement, pas un refactor.
+No test should be modified to "make pass": if a test changes, it is a behavior change, not a refactor.
 
-## Anti-patterns interdits
+## Forbidden anti-patterns
 
-- Mélanger refactor et changement fonctionnel dans le même commit.
-- Supprimer ou affaiblir un test pour le rendre vert.
-- Créer des fichiers « utils » fourre-tout ; placer les types dans leur module métier.
-- Casser une règle de flux de dépendances lors d'un déplacement.
+- Mixing refactor and functional change in the same commit.
+- Deleting or weakening a test to make it green.
+- Creating catch-all "utils" files; place types in their business module.
+- Breaking a dependency flow rule during a move.

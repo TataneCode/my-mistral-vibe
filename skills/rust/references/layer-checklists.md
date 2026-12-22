@@ -1,38 +1,38 @@
-# Référence — Checklists d'implémentation par couche
+# Reference: Implementation checklists by layer
 
-Détail de `feature-ddd.md` (étapes 1 à 5). Chargé à la demande, couche par couche. Les règles normatives complètes vivent dans les fichiers `rules/` ou équivalent du projet — ce fichier n'est qu'un aide-mémoire opérationnel.
+Detail of `feature-ddd.md` (steps 1 to 5). Loaded on demand, layer by layer. Complete normative rules live in the project's `rules/` files or equivalent — this file is only an operational memo.
 
-## 1. Domaine (`src/domain/<area>/`)
+## 1. Domain (`src/domain/<area>/`)
 
-- Entité / value object en Rust pur : **zéro crate externe** (thiserror toléré pour les erreurs).
-- Value objects : champs privés + `new() -> Result<Self, DomainError>` (jamais de constructeur infallible pour une donnée validée).
-- Invariants dans le type, pas dans les couches supérieures.
-- Erreurs : variantes dédiées avec `#[thiserror::error]`.
-- Tests unitaires dans `#[cfg(test)]` au sein même du fichier.
+- Entity / value object in pure Rust: **zero external crate** (`thiserror` tolerated for errors).
+- Value objects: private fields + `new() -> Result<Self, DomainError>` (never an infallible constructor for validated data).
+- Invariants in the type, not in upper layers.
+- Errors: dedicated variants with `#[thiserror::error]`.
+- Unit tests in `#[cfg(test)]` within the same file.
 
 ## 2. Application (`src/application/<area>/`)
 
-- Trait (port) si nouvelle capacité : `#[async_trait]`, retour `Result<T, AppError>`, `#[cfg_attr(test, mockall::automock)]`.
-- Service stateless : `pub struct XxxService { repo: Arc<dyn XxxRepository> }`.
-- DTO dédié + mapper `domaine ↔ DTO` dans `mapper.rs` (unit struct, fonctions associées). Jamais d'entité domaine exposée à l'UI.
-- Erreurs : étendre `AppError`.
+- Trait (port) if new capability: `#[async_trait]`, return `Result<T, AppError>`, `#[cfg_attr(test, mockall::automock)]`.
+- Stateless service: `pub struct XxxService { repo: Arc<dyn XxxRepository> }`.
+- Dedicated DTO + `domain ↔ DTO` mapper in `mapper.rs` (unit struct, associated functions). Never a domain entity exposed to the UI.
+- Errors: extend `AppError`.
 
 ## 3. Infrastructure (`src/infrastructure/<area>/`)
 
-- Adapter implémentant le trait application, conversion des types externes en entités domaine via un mapper dédié.
-- Erreurs externes → `InfraError` → `AppError` via `From`.
+- Adapter implementing the application trait, conversion of external types to domain entities via a dedicated mapper.
+- External errors → `InfraError` → `AppError` via `From`.
 
-## 4. Présentation (`src/presentation/<area>/`)
+## 4. Presentation (`src/presentation/<area>/`)
 
-- Triade **presenter / view / actions** :
-  - `presenter.rs` — état mutable (sélection, offset de scroll, données chargées)
-  - `view.rs` — fonctions de rendu pures (références → widgets)
-  - `actions.rs` — wrappers async minces autour des services
-- Étendre l'énumération des écrans/actions si nouvel écran ; overlays (confirmation, erreur) traités avant les handlers spécifiques.
-- L'UI catch les erreurs applicatives et les affiche via un mécanisme dédié.
+- Triad **presenter / view / actions**:
+  - `presenter.rs` — mutable state (selection, scroll offset, loaded data)
+  - `view.rs` — pure rendering functions (references → widgets)
+  - `actions.rs` — thin async wrappers around services
+- Extend the enumeration of screens/actions if a new screen; overlays (confirmation, error) processed before specific handlers.
+- The UI catches application errors and displays them via a dedicated mechanism.
 
-## 5. Wiring (`src/main.rs` et `src/lib.rs`)
+## 5. Wiring (`src/main.rs` and `src/lib.rs`)
 
-- Câblage manuel ascendant, sans framework DI :
-  `Client externe → Arc<XxxAdapter> → XxxService → XxxActions → App::new(...)`
-- Exposer les modules dans les `mod.rs` / `lib.rs` correspondants.
+- Manual upward wiring, without a DI framework:
+  `External Client → Arc<XxxAdapter> → XxxService → XxxActions → App::new(...)`
+- Expose modules in the corresponding `mod.rs` / `lib.rs`.
