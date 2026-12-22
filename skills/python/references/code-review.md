@@ -1,4 +1,4 @@
-# Skill: Python code review (pull requests)
+# Skill: Python code review (pull requests, screaming architecture)
 
 ## Systematic procedure — 6 steps
 
@@ -14,14 +14,14 @@ gh pr diff <n>
 - Does the diff do exactly what the title/description announces? Any unrelated change = extraction request.
 - No generated files, `.pyc`, `__pycache__/`, `.venv/`, or unnecessarily churned lock files.
 
-### 3. Examine by layer / module (blocking rules)
+### 3. Examine by feature / module (blocking rules)
 
 Senior dev vision (philosophy `ponytail`): read the code around the diff, not just the diff; trace the real flow before judging. Also look for what could be cut: unnecessary abstraction, unrequested option, dependency added for a few lines. Each finding says what the code does, what breaks, how to fix it, and the consequence if nothing is done.
-- **Domain / core business**: invariants validated in types; typed errors for any construction failure; zero external dependency.
-- **Application / services**: abstract ports for testability; stateless services; dedicated DTO/mappers; no domain entity exposed to MCP.
-- **Infrastructure / adapters**: external types (SQLAlchemy, MCP SDK, HTTP) confined here; mappers to domain; clean error conversion with `raise ... from ...`.
-- **MCP / Presentation**: business logic absent from handlers; errors caught and translated to MCP error responses.
-- **Cross-cutting**: error chain respected; no bare `except:`; coherent wiring; type hints present.
+- **Business feature** (`memories/`, `search/`, etc.): invariants validated in models; typed errors; zero external dependency in models; self-contained feature (models + service + port + errors together).
+- **Infrastructure feature** (`sqlite_fts/`, etc.): external types (SQLAlchemy, MCP SDK, HTTP) confined here; mappers to domain models; clean error conversion with `raise ... from ...`.
+- **MCP / Presentation feature** (`mcp_server/`): business logic absent from handlers; errors caught and translated to MCP error responses; DTOs serialized properly.
+- **Cross-cutting**: inward dependency flow respected (MCP → features → adapters); no bare `except:`; coherent wiring; type hints present.
+- **Screaming architecture**: directory names describe what the code does; no generic `domain/`/`application/`/`infrastructure/` folders when feature directories are the convention.
 
 ### 4. Control quality and tests
 - New business logic → present and significant tests (no test that tests the mock).
@@ -46,4 +46,4 @@ Senior dev vision (philosophy `ponytail`): read the code around the diff, not ju
 - Superficial "LGTM" review on a diff containing business logic.
 - Findings without location or suggestion.
 - Asking for personal style contrary to repo conventions (they are authoritative, via `AGENTS.md`, `CONTRIBUTING.md` and the skills).
-- Approving a PR that violates the dependency flow "because it's small".
+- Approving a PR that violates the inward dependency flow "because it's small".

@@ -1,4 +1,4 @@
-# Skill: Python tests (pytest)
+# Skill: Python tests (pytest, screaming architecture)
 
 Philosophy: `ponytail` skill.
 
@@ -11,26 +11,26 @@ Philosophy: `ponytail` skill.
 | Business logic bugfix | **Unit** regression first (red), then fix |
 | New user-visible behavior | **Integration** + entry in coverage matrix if one exists |
 
-## Unit — conventions by layer
+## Unit — conventions by feature
 
-### Domain / pure logic
-- Test invariants: valid construction, rejection of invalid inputs (`__post_init__` raises, factory returns `Err`).
-- No mock: the domain is pure.
+### Business feature (models / pure logic)
+- Test invariants: valid construction, rejection of invalid inputs (`__post_init__` raises, factory returns error).
+- No mock: business feature models are pure.
 - Use `pytest.raises()` for error cases.
 
-### Services / application
-- Use `unittest.mock.Mock` or `unittest.mock.AsyncMock` for port interfaces.
+### Business feature (services)
+- Use `unittest.mock.Mock` or `unittest.mock.AsyncMock` for repository port interfaces.
 - Explicit expectations: `mock.method.assert_called_once_with(...)`.
 - Cases: success, error propagated, correct mapping.
 - Async: `pytest.mark.asyncio` or `anyio` backend.
 
-### Infrastructure / external adapters
+### Infrastructure feature (adapters)
 - No test against a real external service (database, network) in the standard suite.
-- Test mappers (external type → domain) with hand-built fixtures.
+- Test mappers (external type → domain model) with hand-built fixtures.
 - Use `tmp_path` fixture for SQLite/file-based tests.
 
-### MCP / Presentation
-- Test tool handlers with mocked application services.
+### MCP / Presentation feature
+- Test tool handlers with mocked feature services.
 - Assert correct MCP response shape (JSON-RPC, error codes).
 
 ## Integration — `tests/integration/`

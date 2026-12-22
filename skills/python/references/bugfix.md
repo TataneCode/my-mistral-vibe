@@ -1,4 +1,4 @@
-# Skill: Python bugfix
+# Skill: Python bugfix (screaming architecture)
 
 Philosophy: `ponytail` skill.
 
@@ -6,20 +6,20 @@ Philosophy: `ponytail` skill.
 
 ### 1. Reproduce
 - Identify the minimal command that triggers the bug (`pytest tests/ -k <name>`, precise scenario).
-- If the bug depends on an external service, first isolate the faulty layer via mapped tests (pure logic, mocked adapter) before concluding "infrastructure".
+- If the bug depends on an external service, first isolate the faulty feature via mapped tests (pure logic, mocked adapter) before concluding "infrastructure".
 - If impossible to reproduce, ask for exact steps rather than guessing.
 
-### 2. Locate the faulty layer
+### 2. Locate the faulty feature
 
-| Symptom | Probable layer |
+| Symptom | Probable feature |
 |---|---|
-| Violated invariant, invalid data accepted | Domain / business types |
-| Wrong DTO, incorrect service logic | Application / services |
-| Mishandled external error, wrong mapping | Infrastructure / adapters |
-| MCP tool returns wrong shape, error not translated | MCP / Presentation |
+| Violated invariant, invalid data accepted | Business feature models (`models.py`) |
+| Wrong DTO, incorrect use-case logic | Business feature service (`service.py`) |
+| Mishandled external error, wrong mapping | Infrastructure feature (`sqlite_fts/`, etc.) |
+| MCP tool returns wrong shape, error not translated | MCP feature (`mcp_server/`) |
 | Configuration, wiring, DI | Entry point (`main.py`, `server.py`) |
 
-The fix is done **in the faulty layer**, never by compensating in a neighboring layer.
+The fix is done **in the faulty feature**, never by compensating in a neighboring feature.
 
 ### 3. Write the regression test first
 - Test in the appropriate `tests/` directory, name describing the bug (`test_rejects_empty_memory_content`).
@@ -27,7 +27,7 @@ The fix is done **in the faulty layer**, never by compensating in a neighboring 
 
 ### 4. Fix at the smallest scope
 - Before editing: `grep -rn` all callers of the touched function; fix the root cause once in shared code, never a patch per symptom.
-- Minimal change in the identified layer.
+- Minimal change in the identified feature.
 - Do not "improve" adjacent code during a bugfix.
 - If the fix requires a refactor, split it: bugfix first, refactor after.
 - Moved/merged code keeps its error handling and validation.
@@ -40,6 +40,6 @@ pytest && mypy src/ && ruff check src/
 
 ## Forbidden anti-patterns
 
-- Fixing the symptom in the MCP layer while the cause is underneath (e.g. catching an exception earlier to mask it).
+- Fixing the symptom in the MCP feature while the cause is in a business feature (e.g. catching an exception earlier to mask it).
 - Adding a bare `except:` or `except Exception:` to "unblock".
 - Pushing without a regression test for a business logic bug.

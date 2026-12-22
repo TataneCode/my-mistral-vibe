@@ -15,9 +15,9 @@ Any delivery must pass `ruff format --check` + `ruff check` + `mypy` + `pytest` 
 ## General style rules
 
 - Read `pyproject.toml` or `setup.cfg` for the Python version and tool configuration. Respect the declared version — no feature requiring a newer Python.
-- **Error handling**: prefer custom exception classes for typed errors of business layers. Bare `except:` is forbidden. Use `raise ... from ...` for error chaining. Never `raise Exception("message")` on business paths.
+- **Error handling**: prefer custom exception classes for typed errors of business features. Bare `except:` is forbidden. Use `raise ... from ...` for error chaining. Never `raise Exception("message")` on business paths.
 - **Type hints**: all public functions and methods must have type hints. Use `mypy --strict` or equivalent. Avoid `Any` except at trust boundaries.
-- **Imports**: absolute imports within the project; relative imports only within the same package. Use `__init__.py` to define public APIs.
+- **Imports**: absolute imports within the project; relative imports only within the same feature package. Use each feature's `__init__.py` to define its public API.
 - **Dependencies**: minimum necessary, narrowest possible pins.
 - **Ponytail**: the shortest diff that works, once everything it must touch is known; comment only the `why` that the code does not show, in one line. Never cut validation, error handling, security or accessibility to pass the gate.
 

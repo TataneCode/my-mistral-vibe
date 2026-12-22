@@ -9,7 +9,7 @@
 
 ### 2. Project constraints
 - Read the Python version in `pyproject.toml`, `setup.py`, or CI config: verify that the package (and its version) supports this Python version.
-- If the project has a pure domain layer: it stays at **zero external dependency**. Never a new dependency imported by the domain.
+- If the project has pure business features: their `models.py` stays at **zero external dependency**. Never a new dependency imported by business feature models.
 - Use `venv` for isolation: `python -m venv .venv && source .venv/bin/activate`.
 
 ### 3. Declare with minimal pins
@@ -37,4 +37,4 @@ ruff check src/
 - Adding a package "just in case" or for a single trivial function implementable in a few lines.
 - Unpinned dependencies (`package` without version) in production requirements.
 - Updating unrelated packages in the same commit.
-- Introducing a dependency that forces the domain layer.
+- Introducing a dependency that forces business feature models.
